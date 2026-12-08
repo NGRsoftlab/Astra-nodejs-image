@@ -84,7 +84,7 @@ install_nodejs() {
   ## Check if identity is link or specific version
   if __validate_url "${desired}"; then
     ## Install deps
-    apt-install.sh curl tar
+    apt-install.sh curl tar libatomic1
 
     ## Download and install nodejs from URL
     curl --silent \
