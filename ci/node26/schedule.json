@@ -1,0 +1,19 @@
+{
+  "RELEASE_DISABLED": "false",
+  "RELEASE_SERIES_FIELDS": "1",
+  "RELEASE_SERIES_MIN": "26",
+  "RELEASE_SERIES_FILTER": "^26$",
+  "RELEASE_TAG_REGEX": "^v(26\\.[0-9]+\\.[0-9]+)$",
+  "RELEASE_SOURCE_PROJECT": "borrowed-components/interpreters/nodejs/node",
+  "RELEASE_ARTIFACT_URL": "https://pr.ngrsoftlab.ru/repository/assembled-interpreter/node/node-v{version}-linux-amd64.tar.gz",
+  "RELEASE_ARTIFACT_REF": "v{version}",
+  "RELEASE_ARTIFACT_VARIABLES": "CC=clang-19 CXX=clang++-19 MAKE_PRE_ACTION=../node.tmp/NODE26_RELEASE_PREPARE MAKE_POST_ACTION=../node.tmp/NODE26_RELEASE_PACKAGE PUBLISH_REGISTRY_DISABLE_ARCHIVE=true PUBLISH_REGISTRY_UPLOAD_ARCHIVE_NAME=node-v{version}-linux-amd64.tar.gz",
+  "RELEASE_IMAGE_NAME": "node",
+  "RELEASE_IMAGE_REGISTRY": "registry-int.ngrsoftlab.ru:8888",
+  "RELEASE_IMAGE_VARIANTS": "{version}-astra1.8.3-slim ::: --build-arg node_identity={artifact} --build-arg image_registry=registry-int.ngrsoftlab.ru:8888/ --build-arg image_version=1.8.3-slim\n{version}-astra1.8.x-certified ::: --build-arg node_identity={artifact} --build-arg image_registry=registry-int.ngrsoftlab.ru:8888/ --build-arg image_version=1.8.x-certified --build-arg certified=true",
+  "RELEASE_IMAGE_VARIABLES": "CONTAINER_MANIFEST_PATH=Dockerfile CONTAINER_PUBLISH_REGISTRY=registry-int.ngrsoftlab.ru:8888",
+  "RELEASE_VERIFY_COMMAND": "node --version | grep -Fx \"v{version}\"",
+  "CONTAINER_DISABLED": "true",
+  "SVACE_ANALYZE_DISABLED": "true",
+  "CODESCORING_ANALYZE_DISABLED": "true"
+}
